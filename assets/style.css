@@ -107,3 +107,11 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top:
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .hero { padding: 48px 0 32px; }
 }
+
+/* Photo in hero */
+.hero { display: flex; align-items: center; gap: 32px; }
+.photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .photo { width: 112px; height: 112px; }
+}
