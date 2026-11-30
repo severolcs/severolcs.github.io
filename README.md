@@ -1,6 +1,6 @@
 # severolcs.github.io
 
-Site pessoal de Lucas Compassi Severo, publicado com GitHub Pages em https://severolcs.github.io
+Site pessoal de Lucas Compassi-Severo, publicado com GitHub Pages em https://lsevero.com.br
 
 - `index.html`: todo o conteúdo. Cada texto aparece em pares `<span lang="pt">…</span><span lang="en">…</span>`; o botão PT/EN mostra um ou outro.
 - `assets/style.css`: visual (tema claro/escuro automático).
