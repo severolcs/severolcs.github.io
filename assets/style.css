@@ -140,3 +140,11 @@ dialog#lightbox::backdrop { background: rgba(0,0,0,.85); }
 dialog#lightbox img { display: block; max-width: 92vw; max-height: 82vh; border-radius: 8px; }
 dialog#lightbox .lb-cap { color: #eee; text-align: center; margin: 10px 0 0; font-size: 15px; }
 dialog#lightbox .lb-close { position: absolute; top: -40px; right: 0; background: none; border: 0; color: #fff; font-size: 32px; cursor: pointer; line-height: 1; }
+
+/* Facilities */
+.lead { color: var(--muted); margin: -8px 0 18px; }
+.facilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.facility { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.facility h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+.facility ul { margin: 0; padding-left: 18px; color: var(--text); font-size: 15px; }
+.facility li { padding: 1px 0; }
