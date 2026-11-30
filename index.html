@@ -23,6 +23,7 @@
       <a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a>
       <a href="#experiencia"><span lang="pt">Experiência</span><span lang="en">Experience</span></a>
       <a href="#pesquisa"><span lang="pt">Pesquisa</span><span lang="en">Research</span></a>
+      <a href="#galeria"><span lang="pt">Galeria</span><span lang="en">Gallery</span></a>
       <a href="#publicacoes"><span lang="pt">Publicações</span><span lang="en">Publications</span></a>
       <a href="#vagas"><span lang="pt">Vagas</span><span lang="en">Join us</span></a>
       <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
@@ -244,6 +245,37 @@
     </ul>
   </section>
 
+  <!-- ============ GALERIA / GALLERY ============ -->
+  <section id="galeria">
+    <h2><span lang="pt">Do layout ao chip</span><span lang="en">From layout to chip</span></h2>
+    <div class="gallery">
+      <figure>
+        <a href="assets/fotos/layout.jpg" data-lightbox><img src="assets/fotos/layout-thumb.jpg" alt="RF integrated circuit layout" loading="lazy" width="600" height="450"></a>
+        <figcaption><span lang="pt">Layout de um circuito integrado de RF</span><span lang="en">RF integrated circuit layout</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/fotos/chip.jpg" data-lightbox><img src="assets/fotos/chip-thumb.jpg" alt="Fabricated chip under the microscope" loading="lazy" width="600" height="450"></a>
+        <figcaption><span lang="pt">Chip fabricado visto ao microscópio</span><span lang="en">Fabricated chip under the microscope</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/fotos/probes.jpg" data-lightbox><img src="assets/fotos/probes-thumb.jpg" alt="Chip under probes during characterization" loading="lazy" width="600" height="450"></a>
+        <figcaption><span lang="pt">Chip sob pontas de prova durante a caracterização</span><span lang="en">Chip under probes during characterization</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/fotos/placa-rf.jpg" data-lightbox><img src="assets/fotos/placa-rf-thumb.jpg" alt="RF board developed in the lab" loading="lazy" width="600" height="450"></a>
+        <figcaption><span lang="pt">Placa de RF desenvolvida no laboratório</span><span lang="en">RF board developed in the lab</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/fotos/placa-teste.jpg" data-lightbox><img src="assets/fotos/placa-teste-thumb.jpg" alt="Test board for chip characterization" loading="lazy" width="600" height="450"></a>
+        <figcaption><span lang="pt">Placa de teste para caracterização de chips</span><span lang="en">Test board for chip characterization</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/fotos/premio.jpg" data-lightbox><img src="assets/fotos/premio-thumb.jpg" alt="Best Paper Award at SBCCI 2025 (Chip in the Jungle)" loading="lazy" width="600" height="450"></a>
+        <figcaption><span lang="pt">Best Paper Award no SBCCI 2025 (Chip in the Jungle)</span><span lang="en">Best Paper Award at SBCCI 2025 (Chip in the Jungle)</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ============ PUBLICAÇÕES / PUBLICATIONS ============ -->
   <section id="publicacoes">
     <h2><span lang="pt">Publicações selecionadas</span><span lang="en">Selected publications</span></h2>
@@ -357,5 +389,30 @@
   <div class="wrap">© 2026 Lucas Compassi-Severo</div>
 </footer>
 
+<dialog id="lightbox" aria-label="Foto">
+  <button type="button" class="lb-close" aria-label="Fechar / Close">×</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('.lb-cap');
+  document.querySelectorAll('a[data-lightbox]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      img.src = a.href;
+      var fc = a.closest('figure').querySelector('figcaption');
+      var lang = document.documentElement.lang === 'en' ? 'en' : 'pt';
+      var span = fc.querySelector('[lang="' + lang + '"]');
+      cap.textContent = span ? span.textContent : '';
+      img.alt = cap.textContent;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lb-close')) dlg.close(); });
+})();
+</script>
 </body>
 </html>
