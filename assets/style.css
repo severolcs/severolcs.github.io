@@ -115,3 +115,6 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top:
   .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
   .photo { width: 112px; height: 112px; }
 }
+
+.timeline ul.roles { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.timeline ul.roles li { display: list-item; padding: 2px 0; border: 0; }
